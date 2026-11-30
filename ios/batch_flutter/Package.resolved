@@ -5,8 +5,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/BatchLabs/Batch-iOS-SDK",
       "state" : {
-        "revision" : "94494e8d0e5c4ca3294dc1ba7580293405cd8cc4",
-        "version" : "3.4.0"
+        "revision" : "68fea30d8230e4bd79b04c267501ce8a0d1beb24",
+        "version" : "3.5.0"
       }
     }
   ],
