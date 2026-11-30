@@ -9,6 +9,7 @@ extension Bridge {
         case setRegion = "SET_REGION"
         case setEmailAddress = "SET_EMAIL_ADDRESS"
         case setEmailMarketingSubscription = "SET_EMAIL_MARKETING_SUBSCRIPTION"
+        case setEmailOpenTrackingConsent = "SET_EMAIL_OPEN_TRACKING_CONSENT"
         case setPhoneNumber = "SET_PHONE_NUMBER"
         case setSMSMarketingSubscription = "SET_SMS_MARKETING_SUBSCRIPTION"
         case setTopicPreferences = "SET_TOPIC_PREFERENCES"
@@ -81,6 +82,19 @@ extension Bridge {
                     profileAttributeEditor.setEmailMarketingSubscriptionState(.subscribed)
                 } else if (value == "unsubscribed") {
                     profileAttributeEditor.setEmailMarketingSubscriptionState(.unsubscribed)
+                } else {
+                    throw BridgeError.makeBadArgumentError(argumentName: rawOperation + ".value")
+                }
+                break;
+            case .setEmailOpenTrackingConsent:
+                let rawValue = operationDescription["value"]
+                guard let value = rawValue as? String else {
+                    throw BridgeError.makeBadArgumentError(argumentName: rawOperation + ".value")
+                }
+                if (value == "granted") {
+                    profileAttributeEditor.setEmailOpenTrackingConsent(.granted)
+                } else if (value == "denied") {
+                    profileAttributeEditor.setEmailOpenTrackingConsent(.denied)
                 } else {
                     throw BridgeError.makeBadArgumentError(argumentName: rawOperation + ".value")
                 }

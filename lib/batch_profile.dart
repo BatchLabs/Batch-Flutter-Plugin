@@ -60,6 +60,9 @@ class BatchProfile {
 /// Email subscription state
 enum BatchEmailSubscriptionState { subscribed, unsubscribed }
 
+/// Email open tracking consent
+enum BatchEmailOpenTrackingConsent { granted, denied }
+
 /// SMS subscription state
 enum BatchSMSSubscriptionState { subscribed, unsubscribed }
 
@@ -89,6 +92,12 @@ abstract class BatchProfileAttributeEditor {
   ///
   /// Use enum BatchEmailSubscriptionState.subscribed or BatchEmailSubscriptionState.unsubscribed
   BatchProfileAttributeEditor setEmailMarketingSubscription(BatchEmailSubscriptionState state);
+
+  /// Set the profile email open tracking consent.
+  ///
+  /// Tells Batch whether opens of the emails sent to this profile may be tracked.
+  /// Use enum BatchEmailOpenTrackingConsent.granted or BatchEmailOpenTrackingConsent.denied
+  BatchProfileAttributeEditor setEmailOpenTrackingConsent(BatchEmailOpenTrackingConsent consent);
 
   /// Set the profile phone number.
   ///
