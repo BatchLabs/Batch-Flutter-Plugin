@@ -47,7 +47,7 @@ android {
 
         testImplementation 'androidx.test.ext:junit:1.2.1'
         testImplementation 'junit:junit:4.13.2'
-        testImplementation "org.robolectric:robolectric:4.12.2"
+        testImplementation "org.robolectric:robolectric:4.16.1"
     }
 }
 apply from: 'javadoc.gradle'
