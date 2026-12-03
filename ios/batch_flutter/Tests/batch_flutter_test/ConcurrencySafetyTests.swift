@@ -148,7 +148,7 @@ final class ConcurrencySafetyTests: XCTestCase {
     }
 
     @MainActor
-    func testMainActorIsolationFromBackgroundThread() {
+    func testMainActorIsolationFromBackgroundThread() async {
         let expectation = expectation(description: "MainActor isolation from background")
 
         DispatchQueue.global(qos: .background).async {
@@ -160,7 +160,7 @@ final class ConcurrencySafetyTests: XCTestCase {
             }
         }
 
-        waitForExpectations(timeout: 5.0)
+        await fulfillment(of: [expectation], timeout: 5.0)
     }
 
     // MARK: - Promise System Regression Tests
