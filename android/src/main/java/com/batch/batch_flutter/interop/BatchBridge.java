@@ -14,6 +14,7 @@ import androidx.annotation.NonNull;
 import com.batch.android.Batch;
 import com.batch.android.BatchAttributesFetchListener;
 import com.batch.android.BatchDataCollectionConfig;
+import com.batch.android.BatchEmailOpenTrackingConsent;
 import com.batch.android.BatchEmailSubscriptionState;
 import com.batch.android.BatchEventAttributes;
 import com.batch.android.BatchMessage;
@@ -306,6 +307,17 @@ public class BatchBridge {
                             editor.setEmailMarketingSubscription(BatchEmailSubscriptionState.UNSUBSCRIBED);
                         } else {
                             Log.e("Batch Bridge", "Invalid SET_EMAIL_MARKETING_SUBSCRIPTION value: it can only be `subscribed` or `unsubscribed`.");
+                        }
+                        break;
+                    }
+                    case "SET_EMAIL_OPEN_TRACKING_CONSENT": {
+                        Object value = operationDescription.get("value");
+                        if ("granted".equals(value)) {
+                            editor.setEmailOpenTrackingConsent(BatchEmailOpenTrackingConsent.GRANTED);
+                        } else if ("denied".equals(value)) {
+                            editor.setEmailOpenTrackingConsent(BatchEmailOpenTrackingConsent.DENIED);
+                        } else {
+                            Log.e("Batch Bridge", "Invalid SET_EMAIL_OPEN_TRACKING_CONSENT value: it can only be `granted` or `denied`.");
                         }
                         break;
                     }

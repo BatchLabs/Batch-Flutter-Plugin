@@ -12,6 +12,7 @@ enum ProfileDataOperationKind {
   setRegion,
   setEmailAddress,
   setEmailMarketingSubscription,
+  setEmailOpenTrackingConsent,
   setPhoneNumber,
   setSMSMarketingSubscription,
   setTopicPreferences,
@@ -34,6 +35,8 @@ extension ProfileDataOperationKindBridge on ProfileDataOperationKind {
         return "SET_EMAIL_ADDRESS";
       case ProfileDataOperationKind.setEmailMarketingSubscription:
         return "SET_EMAIL_MARKETING_SUBSCRIPTION";
+      case ProfileDataOperationKind.setEmailOpenTrackingConsent:
+        return "SET_EMAIL_OPEN_TRACKING_CONSENT";
       case ProfileDataOperationKind.setPhoneNumber:
         return "SET_PHONE_NUMBER";
       case ProfileDataOperationKind.setSMSMarketingSubscription:
@@ -114,6 +117,14 @@ class BatchProfileAttributeEditorImpl implements BatchProfileAttributeEditor {
   BatchProfileAttributeEditor setEmailMarketingSubscription(BatchEmailSubscriptionState state) {
     _enqueueOperation(ProfileDataOperationKind.setEmailMarketingSubscription, {
       "value": state.name,
+    });
+    return this;
+  }
+
+  @override
+  BatchProfileAttributeEditor setEmailOpenTrackingConsent(BatchEmailOpenTrackingConsent consent) {
+    _enqueueOperation(ProfileDataOperationKind.setEmailOpenTrackingConsent, {
+      "value": consent.name,
     });
     return this;
   }

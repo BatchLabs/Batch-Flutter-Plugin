@@ -1,3 +1,11 @@
+## UPCOMING
+
+**Plugin**
+- Updated Batch to 3.5
+
+**Profile**
+- Added `setEmailOpenTrackingConsent(BatchEmailOpenTrackingConsent consent)` to `BatchProfileAttributeEditor` class to set the profile email open tracking consent. Values are `BatchEmailOpenTrackingConsent.granted` and `BatchEmailOpenTrackingConsent.denied`.
+
 ## 3.2.0
 
 **Plugin**

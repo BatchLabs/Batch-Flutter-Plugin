@@ -127,6 +127,7 @@ class _PluginTestMenuState extends State<PluginTestMenu> {
     editor
         .setEmailAddress("john.doe@batch.com")
         .setEmailMarketingSubscription(BatchEmailSubscriptionState.subscribed)
+        .setEmailOpenTrackingConsent(BatchEmailOpenTrackingConsent.granted)
         .setPhoneNumber("+33682449977")
         .setSMSMarketingSubscription(BatchSMSSubscriptionState.subscribed)
         .setBooleanAttribute("boolean", true)
