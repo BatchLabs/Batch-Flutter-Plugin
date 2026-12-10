@@ -7,7 +7,7 @@ fileprivate struct Consts {
 	static let BridgeVersion = "Bridge/3.2"
 	
 	static let PluginVersionEnvironmentVar = "BATCH_PLUGIN_VERSION"
-	static let PluginVersion = "Flutter/3.2.0"
+	static let PluginVersion = "Flutter/3.3.0"
 }
 
 /// Batch's Flutter Plugin main class.

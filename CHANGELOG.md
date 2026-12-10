@@ -1,4 +1,4 @@
-## UPCOMING
+## 3.3.0
 
 **Plugin**
 - Updated Batch to 3.5

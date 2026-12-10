@@ -1,9 +1,9 @@
 PODS:
   - Batch (3.5.0)
-  - batch_flutter (3.2.0):
+  - batch_flutter (3.3.0):
     - Batch (~> 3.5.0)
     - Flutter
-  - batch_flutter/Tests (3.2.0):
+  - batch_flutter/Tests (3.3.0):
     - Batch (~> 3.5.0)
     - Flutter
   - BatchExtension (4.0.0)
@@ -34,7 +34,7 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   Batch: dbb56045bbcc4f5dcfe013f587b521a1ebe3cb68
-  batch_flutter: 8623968796a329c3bc101881df8e2b9bb936d525
+  batch_flutter: 038975cf2c047bef4fc1905b8bd14cef5cda506c
   BatchExtension: ee10c31cc737d66a9c339a1e70e7c787b5988676
   Flutter: cabc95a1d2626b1b06e7179b784ebcf0c0cde467
   shared_preferences_foundation: 9e1978ff2562383bd5676f64ec4e9aa8fa06a6f7
